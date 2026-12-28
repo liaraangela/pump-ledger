@@ -23,7 +23,10 @@
           <span class="brand-title">Pump Ledger</span>
         </span>
       </a>
-
+      <button class="install-button" id="installButton" type="button" aria-label="Install Pump Ledger">
+        <span class="install-button-icon" aria-hidden="true">↓</span>
+        <span id="installButtonLabel">Install App</span>
+      </button>
     </header>
 
     <section class="intro" id="top">
@@ -210,6 +213,25 @@
       <button class="report-action secondary" id="savePicture" type="button">Save as picture</button>
       <button class="report-action" id="downloadReport" type="button">Download report</button>
     </div>
+  </dialog>
+
+  <dialog id="installHelpDialog" class="install-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">PUMP LEDGER</p>
+          <h2 id="installHelpTitle">Add to your home screen</h2>
+        </div>
+        <button class="close-button" value="cancel" aria-label="Close">×</button>
+      </div>
+      <p class="dialog-copy" id="installHelpCopy">Install Pump Ledger for quick access from your phone.</p>
+      <ol class="install-steps" id="installSteps">
+        <li>Open your browser menu <strong>⋮</strong>.</li>
+        <li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li>
+        <li>Follow the prompt to add Pump Ledger to your phone.</li>
+      </ol>
+      <button class="save-button dialog-save" value="cancel" type="submit">Got it</button>
+    </form>
   </dialog>
 
   <script src="app.js"></script>

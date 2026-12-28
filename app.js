@@ -143,3 +143,46 @@ el('closeReport').addEventListener('click',()=>el('reportDialog').close());el('d
 el('saveButton').addEventListener('click',()=>{const totals=calculate();if(!totals.valid){totals.invalidField?.reportValidity();return}const report=readReport();state.reports[report.date]=report;persist();renderHistory();el('saveStatus').textContent='Daily report saved on this device.'});
 el('exportButton').addEventListener('click',exportReports);hydrateDate();renderHistory();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+let deferredInstallPrompt=null;
+const installButton=el('installButton');
+const installButtonLabel=el('installButtonLabel');
+const installHelpDialog=el('installHelpDialog');
+function isInstalled(){return window.matchMedia?.('(display-mode: standalone)').matches||window.navigator.standalone===true}
+function showInstalledState(){installButtonLabel.textContent='App installed';installButton.setAttribute('aria-label','Pump Ledger is installed');installButton.disabled=true}
+function openInstallHelp(){
+  const title=el('installHelpTitle'),copy=el('installHelpCopy'),steps=el('installSteps');
+  const isApple=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isAndroid=/Android/i.test(navigator.userAgent);
+  if(isApple){
+    title.textContent='Add Pump Ledger to your home screen';
+    copy.textContent='Use your browser’s share menu to install Pump Ledger on your iPhone or iPad.';
+    steps.innerHTML='<li>Tap the <strong>Share</strong> button in your browser.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Tap <strong>Add</strong> to finish.</li>';
+  }else if(isAndroid){
+    title.textContent='Install Pump Ledger';
+    copy.textContent='Your browser can add Pump Ledger to your phone for quick access.';
+    steps.innerHTML='<li>Open the browser menu <strong>⋮</strong>.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Confirm the prompt to finish.</li>';
+  }else{
+    title.textContent='Install Pump Ledger';
+    copy.textContent='Add Pump Ledger to your device for quick access.';
+    steps.innerHTML='<li>Look for the <strong>Install</strong> icon beside your browser’s address bar.</li><li>If it is not there, open the browser menu and choose <strong>Install Pump Ledger</strong>.</li>';
+  }
+  installHelpDialog.showModal();
+}
+if(isInstalled())showInstalledState();
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+});
+window.addEventListener('appinstalled',()=>{
+  deferredInstallPrompt=null;
+  showInstalledState();
+});
+installButton.addEventListener('click',async()=>{
+  if(isInstalled()){showInstalledState();return}
+  if(!deferredInstallPrompt){openInstallHelp();return}
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  if(choice?.outcome==='accepted')showInstalledState();
+});
