@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1117">
+  <meta name="description" content="Record cashier closeouts and calculate daily fuel station sales.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Pump Ledger</title>
+</head>
+<body>
+  <div class="canopy-stripe" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-copy">
+          <span class="brand-title">Pump Ledger</span>
+        </span>
+      </a>
+
+    </header>
+
+    <section class="intro" id="top">
+      <div class="intro-copy">
+        <h1>Today’s report.</h1>
+      </div>
+      <label class="date-picker" for="saleDate">
+        <span>Shift Date</span>
+        <input id="saleDate" type="date" aria-label="Report date">
+      </label>
+    </section>
+
+    <section class="summary" aria-live="polite">
+      <div class="summary-main">
+        <div class="summary-top-meta">
+          <span class="summary-label">OVERALL TOTAL</span>
+        </div>
+        <div class="led-readout">
+          <strong id="overallTotal">0.00</strong>
+        </div>
+        <span class="summary-foot">
+          <span class="summary-bar"></span>
+          Expected cash including float
+        </span>
+      </div>
+      <div class="summary-graphic" aria-hidden="true">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <svg viewBox="0 0 120 120">
+          <rect x="33" y="21" width="44" height="72" rx="7"/>
+          <rect x="42" y="31" width="26" height="19" rx="3"/>
+          <line x1="46" y1="39" x2="64" y2="39"/>
+          <line x1="46" y1="44" x2="58" y2="44"/>
+          <line x1="42" y1="60" x2="68" y2="60"/>
+          <line x1="42" y1="68" x2="60" y2="68"/>
+          <line x1="25" y1="93" x2="85" y2="93"/>
+          <line x1="29" y1="100" x2="81" y2="100"/>
+          <path d="M77 36h8l11 11v33a7 7 0 0 0 14 0V57l-11-9"/>
+          <path d="M97 44l6 5v10h-6"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="report-block fuel-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CASHIER’S DAILY REPORT</p>
+          <h2>Product sales</h2>
+        </div>
+        <span class="unit-chip">Quantity × price</span>
+      </div>
+      <div class="sales-table" id="salesTable"></div>
+      <div class="total-line">
+        <span>Total sales</span>
+        <strong id="grossTotal">0.00</strong>
+      </div>
+    </section>
+
+    <section class="report-block deductions-block">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">CASH OUT / DEDUCTIONS</p>
+          <h2>Less</h2>
+        </div>
+        <button class="add-button" id="addLess" type="button">
+          <span aria-hidden="true">+</span> Add less
+        </button>
+      </div>
+      <div id="lessList" class="less-list"></div>
+      <div class="total-line">
+        <span>Total less</span>
+        <strong id="lessTotal">0.00</strong>
+      </div>
+    </section>
+
+    <section class="totals-stack" aria-label="Shift reconciliation">
+      <div class="totals-header">
+        <p class="eyebrow">SHIFT RECONCILIATION</p>
+        <span class="meter-tag" aria-hidden="true">AUDIT CHECK</span>
+      </div>
+      <div class="total-row">
+        <span>Net sales</span>
+        <strong id="netSales">0.00</strong>
+      </div>
+      <div class="total-row">
+        <label for="cashFloat">Cash fund / cash float</label>
+        <input id="cashFloat" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00">
+      </div>
+      <div class="total-row total-row-strong">
+        <span>Overall total</span>
+        <strong id="overallTotalRow">0.00</strong>
+      </div>
+      <div class="total-row">
+        <span>Cash on hand</span>
+        <strong id="cashOnHand">0.00</strong>
+      </div>
+      <div class="total-row short-row">
+        <span id="shortOverLabel">Short / over</span>
+        <strong id="shortOver">0.00</strong>
+      </div>
+    </section>
+
+    <section class="report-block cash-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">COUNT YOUR NOTES AND COINS</p>
+          <h2>Cash breakdown</h2>
+        </div>
+        <span class="history-count">Count</span>
+      </div>
+      <div class="cash-grid" id="cashGrid"></div>
+      <div class="total-line">
+        <span>Cash total</span>
+        <strong id="cashBreakdownTotal">0.00</strong>
+      </div>
+    </section>
+
+    <section class="signoff">
+      <label>
+        <span>Cashier</span>
+        <input id="cashierName" type="text" maxlength="60" placeholder="Cashier name">
+      </label>
+      <label>
+        <span>Checked by</span>
+        <input id="checkedBy" type="text" maxlength="60" placeholder="Name of checker">
+      </label>
+    </section>
+
+    <div class="actions">
+      <button class="save-button" id="saveButton" type="button">
+        <span>Save daily report</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p id="saveStatus" class="save-status" aria-live="polite"></p>
+    </div>
+
+    <section class="history-section">
+      <div class="section-heading history-heading">
+        <div>
+          <p class="eyebrow">RECENT RECORDS</p>
+          <h2>Daily reports</h2>
+        </div>
+        <span class="history-count" id="historyCount">0 saved</span>
+      </div>
+      <div id="historyList" class="history-list">
+        <p class="empty-state">Your saved reports will show here.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>Saved on this device</span>
+      <span>·</span>
+      <button id="exportButton" type="button">Export reports</button>
+    </footer>
+  </main>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">FUEL PRICES</p>
+          <h2>Set price per liter</h2>
+        </div>
+        <button class="close-button" value="cancel" aria-label="Close">×</button>
+      </div>
+      <p class="dialog-copy">Used to calculate Regular Gas and Diesel sales.</p>
+      <div id="priceFields" class="price-fields"></div>
+      <label class="currency-field">
+        <span>Currency label</span>
+        <input id="currencyLabel" maxlength="8" placeholder="e.g. ₱" autocomplete="off">
+      </label>
+      <button class="save-button dialog-save" id="savePrices" type="button">Save prices</button>
+    </form>
+  </dialog>
+
+  <dialog id="reportDialog" class="report-dialog">
+    <div class="report-dialog-head">
+      <div><p class="eyebrow">SAVED DAILY REPORT</p><h2 id="previewTitle">Daily report</h2></div>
+      <button class="close-button" id="closeReport" type="button" aria-label="Close report">×</button>
+    </div>
+    <div id="reportPreview" class="report-preview"></div>
+    <div class="report-dialog-actions">
+      <button class="report-action secondary" id="printReport" type="button">Print / Save as PDF</button>
+      <button class="report-action secondary" id="savePicture" type="button">Save as picture</button>
+      <button class="report-action" id="downloadReport" type="button">Download report</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
