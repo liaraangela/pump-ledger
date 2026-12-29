@@ -827,6 +827,104 @@ input[type="number"] {
   font-weight: 700;
 }
 
+.add-price-change-button {
+  appearance: none;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 1px solid rgba(81, 207, 102, 0.38);
+  border-radius: 8px;
+  background: rgba(23, 75, 49, 0.4);
+  color: #8ce99a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-price-change-button:hover {
+  background: rgba(23, 75, 49, 0.72);
+}
+
+.price-changes {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.price-change-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.7fr) minmax(120px, 1fr) minmax(120px, 1fr) 34px;
+  align-items: end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(81, 207, 102, 0.23);
+  border-radius: 9px;
+  background: rgba(13, 30, 26, 0.58);
+}
+
+.price-change-title {
+  align-self: center;
+  color: #8ce99a;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.price-change-row label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.price-change-row label > span,
+.price-breakdown-row small {
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.price-change-row .remove-button {
+  margin-bottom: 4px;
+}
+
+.price-breakdown {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.price-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(28, 43, 55, 0.65);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+}
+
+.price-breakdown-row > span {
+  display: grid;
+  gap: 3px;
+}
+
+.price-breakdown-row > span > strong {
+  color: var(--fuel-amber-bright);
+}
+
+.price-breakdown-row > b {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.calibration-note {
+  margin: 0 2px;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+}
+
 /* Fuel Dispenser Meter Readings Grid */
 .fuel-readings {
   display: grid;
@@ -1628,6 +1726,14 @@ footer button:hover {
 
   .fuel-readings {
     grid-template-columns: minmax(115px, 1fr) minmax(105px, 1fr);
+  }
+
+  .price-change-row {
+    grid-template-columns: 1fr 1fr 34px;
+  }
+
+  .price-change-title {
+    grid-column: 1 / -1;
   }
 }
 
